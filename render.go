@@ -6,22 +6,25 @@ const characterHeight = 8
 
 // Render the ASCII art for a given input string.
 func RenderAsciiArt(input string, letterMap map[rune][]string) string {
-	outputLines := []string(nil)
+	var outputLines []string
+	var artLine strings.Builder
 
-	for line := range strings.SplitSeq(input, "\\n") {
+	input = strings.ReplaceAll(input, "\\n", "\n")
+
+	for line := range strings.SplitSeq(input, "\n") {
 		if len(line) < 1 {
 			outputLines = append(outputLines, "")
 			continue
 		}
 
 		for i := range characterHeight {
-			artLine := strings.Builder{}
 
 			for _, c := range line {
 				artLine.WriteString(letterMap[c][i])
 			}
 
 			outputLines = append(outputLines, artLine.String())
+			artLine.Reset()
 		}
 	}
 
